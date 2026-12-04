@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Writer</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial;background:#f1f5f9;color:#172033;
+}
+header{
+ background:#172554;color:white;text-align:center;padding:25px;
+}
+.container{max-width:700px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin-bottom:20px;
+ border-radius:12px;box-shadow:0 3px 12px #0001;
+}
+h2{color:#1d4ed8}
+input,select,textarea{
+ width:100%;padding:12px;margin:8px 0 15px;
+ border:1px solid #cbd5e1;border-radius:7px;font-size:15px;
+}
+button{
+ background:#2563eb;color:white;border:0;
+ padding:13px 20px;border-radius:7px;
+ font-size:16px;cursor:pointer;
+}
+.hidden{display:none}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>STUDENT WRITER</h1>
+<p>Student & Writer Assignment Portal</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome</h2>
+<label>Select Your Role</label>
+<select id="role" onchange="showRole()">
+<option value="">Choose Role</option>
+<option value="student">Student</option>
+<option value="writer">Writer</option>
+</select>
+</div>
+
+<!-- STUDENT SECTION -->
+<div class="card hidden" id="student">
+<h2>Student Registration</h2>
+
+<form onsubmit="submitStudent(event)">
+
+<label>Student Name</label>
+<input id="name" required placeholder="Enter name">
+
+<label>Mobile Number</label>
+<input id="mobile" type="tel" required placeholder="Mobile number">
+
+<label>College Name</label>
+<input id="college" required placeholder="College name">
+
+<label>College Address</label>
+<textarea id="address" required placeholder="College address"></textarea>
+
+<label>Class / Semester</label>
+<input id="class" required placeholder="Enter class">
+
+<label>Subject</label>
+<input id="subject" required placeholder="Subject name">
+
+<label>Classroom / Room Number</label>
+<input id="room" required placeholder="Room number">
+
+<label>Assignment PDF</label>
+<input id="pdf" type="file" accept=".pdf" required>
+
+<label>Submission Date</label>
+<input id="date" type="date" required>
+
+<button type="submit">Submit Assignment</button>
+</form>
+<p id="studentMsg"></p>
+</div>
+
+<!-- WRITER SECTION -->
+<div class="card hidden" id="writer">
+<h2>Writer Registration</h2>
+
+<form onsubmit="submitWriter(event)">
+
+<label>Writer Name</label>
+<input required placeholder="Enter name">
+
+<label>Mobile Number</label>
+<input type="tel" required placeholder="Mobile number">
+
+<label>Assignment ID</label>
+<input required placeholder="Assignment ID">
+
+<label>Work Status</label>
+<select>
+<option>Pending</option>
+<option>Accepted</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+
+<label>Writer Notes</label>
+<textarea placeholder="Enter notes"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+<p id="writerMsg"></p>
+</div>
+
+<div class="card">
+<h2>Payment Information</h2>
+<p>Payment facility will be connected after secure payment gateway setup.</p>
+</div>
+
+</div>
+
+<footer>
+<p>Student Writer Website © 2026</p>
+</footer>
+
+<script>
+function showRole(){
+ let role=document.getElementById("role").value;
+ document.getElementById("student").classList.toggle("hidden",role!=="student");
+ document.getElementById("writer").classList.toggle("hidden",role!=="writer");
+}
+
+function submitStudent(e){
+ e.preventDefault();
+ document.getElementById("studentMsg").innerText=
+ "Demo form submitted. Backend is not connected yet.";
+}
+
+function submitWriter(e){
+ e.preventDefault();
+ document.getElementById("writerMsg").innerText=
+ "Demo form submitted. Backend is not connected yet.";
+}
+</script>
+
+</body>
+</html>
